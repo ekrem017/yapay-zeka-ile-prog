@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İletişim & Destek - NEON//DRIVE</title>
+<style>
+:root {
+  --bg-main: #0a0a12;
+  --bg-card: #0f0f1a;
+  --neon-turkuaz: #00f5d4;
+  --neon-magenta: #ff2bd6;
+  --neon-sari: #fcee0a;
+  --text-main: #e0e0e0;
+  --text-muted: #8a8a9e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', monospace; }
+body { background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+header { background: rgba(10,10,18,0.95); border-bottom: 2px solid var(--neon-turkuaz); position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; box-shadow: 0 0 15px rgba(0,245,212,0.2); }
+.logo { font-size: 1.5rem; font-weight: bold; color: var(--neon-turkuaz); text-shadow: 0 0 8px var(--neon-turkuaz); text-decoration: none; }
+nav { display: flex; gap: 1.5rem; align-items: center; }
+nav a { color: var(--text-main); text-decoration: none; transition: 0.3s; font-weight: bold; }
+nav a:hover { color: var(--neon-magenta); text-shadow: 0 0 8px var(--neon-magenta); }
+.sepet-btn { background: none; border: 1px solid var(--neon-turkuaz); color: var(--neon-turkuaz); padding: 0.5rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); transition: 0.3s; }
+.sepet-btn:hover { background: var(--neon-turkuaz); color: var(--bg-main); box-shadow: 0 0 10px var(--neon-turkuaz); }
+#sepet-sayac { background: var(--neon-magenta); color: #fff; padding: 0.1rem 0.4rem; border-radius: 50%; font-size: 0.8rem; }
+.container { max-width: 1000px; margin: 3rem auto; padding: 0 1rem; width: 100%; flex: 1; }
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+.info-card { background: var(--bg-card); border: 1px solid #222; padding: 1.5rem; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 90%, 90% 100%, 0 100%); transition: 0.3s; }
+.info-card:hover { border-color: var(--neon-magenta); box-shadow: 0 0 15px rgba(255,43,214,0.2); }
+.info-card h3 { color: var(--neon-turkuaz); margin-bottom: 0.8rem; font-size: 1.2rem; }
+.info-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.4; }
+.bolum-baslik { font-size: 1.8rem; color: #fff; text-shadow: 0 0 8px var(--neon-turkuaz); margin-bottom: 1.5rem; text-align: center; }
+.sss-container { margin-bottom: 3rem; display: flex; flex-direction: column; gap: 0.8rem; }
+.sss-item { background: var(--bg-card); border: 1px solid #222; }
+.sss-soru { width: 100%; background: none; border: none; color: var(--text-main); padding: 1rem; text-align: left; font-size: 1rem; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.sss-soru:hover { color: var(--neon-turkuaz); }
+.sss-cevap { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 1rem; color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+.sss-item.aktif .sss-cevap { max-height: 150px; padding-bottom: 1rem; }
+.iletisim-form-wrapper { background: var(--bg-card); border: 1px solid var(--neon-turkuaz); padding: 2rem; box-shadow: 0 0 20px rgba(0,245,212,0.1); clip-path: polygon(0 0, 100% 0, 100% 97%, 97% 100%, 0 100%); }
+.form-grup { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.2rem; }
+.form-grup label { font-size: 0.9rem; color: var(--neon-turkuaz); font-weight: bold; }
+.form-grup input, .form-grup textarea { background: var(--bg-main); border: 1px solid #333; color: var(--text-main); padding: 0.8rem; font-size: 0.9rem; outline: none; transition: 0.3s; }
+.form-grup input:focus, .form-grup textarea:focus { border-color: var(--neon-magenta); box-shadow: 0 0 8px rgba(255,43,214,0.3); }
+.hata-mesaj { font-size: 0.75rem; color: var(--neon-magenta); display: none; }
+.form-grup.hatali input, .form-grup.hatali textarea { border-color: var(--neon-magenta); }
+.form-grup.hatali .hata-mesaj { display: block; }
+.gonder-btn { width: 100%; background: var(--neon-turkuaz); border: none; color: var(--bg-main); font-weight: bold; padding: 1rem; cursor: pointer; font-size: 1rem; transition: 0.3s; clip-path: polygon(2% 0, 100% 0, 98% 100%, 0 100%); }
+.gonder-btn:hover { background: var(--neon-magenta); color: #fff; box-shadow: 0 0 15px var(--neon-magenta); }
+.basari-mesaji { background: rgba(0,245,212,0.1); border: 1px solid var(--neon-turkuaz); color: var(--neon-turkuaz); padding: 1rem; text-align: center; margin-bottom: 1.5rem; display: none; font-weight: bold; }
+.drawer { position: fixed; top: 0; right: -400px; width: 100%; max-width: 380px; height: 100vh; background: var(--bg-card); border-left: 2px solid var(--neon-turkuaz); z-index: 1000; transition: 0.3s; display: flex; flex-direction: column; padding: 1.5rem; box-shadow: -5px 0 20px rgba(0,0,0,0.8); }
+.drawer.aktif { right: 0; }
+.drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 1rem; margin-bottom: 1rem; }
+.drawer-header h3 { color: var(--neon-turkuaz); }
+.kapat-btn { background: none; border: none; color: var(--text-main); font-size: 1.2rem; cursor: pointer; }
+.drawer-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
+.sepet-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #333; padding-bottom: 0.8rem; }
+.sepet-item-info h4 { font-size: 0.9rem; color: #fff; margin-bottom: 0.2rem; }
+.sepet-item-info p { font-size: 0.8rem; color: var(--text-muted); }
+.drawer-footer { border-top: 1px solid #333; padding-top: 1rem; display: flex; flex-direction: column; gap: 1rem; }
+.toplam-satir { display: flex; justify-content: space-between; font-weight: bold; font-size: 1.1rem; color: var(--neon-sari); }
+.drawer-btnlar { display: flex; gap: 0.5rem; }
+.drawer-btnlar button { flex: 1; padding: 0.8rem; cursor: pointer; font-weight: bold; border: none; }
+.temizle-btn { background: #331010; color: #ff5555; border: 1px solid #ff5555; }
+.satin-al-btn { background: var(--neon-turkuaz); color: var(--bg-main); }
+footer { background: #050508; border-top: 1px solid #222; text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.85rem; margin-top: auto; }
+footer a { color: var(--neon-turkuaz); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">NEON//DRIVE</a>
+  <nav>
+    <a href="index.html">Ana Sayfa</a>
+    <a href="contact.html">İletişim</a>
+    <button class="sepet-btn" id="sepet-ac">
+      🛒 Sepet <span id="sepet-sayac">0</span>
+    </button>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Kargo & Sevkiyat</h3>
+      <p>Siparişleriniz 1-3 iş günü içinde siber kurye ağımızla kapınızda. 500 ₺ üzeri alışverişlerde kargo ücretsiz!</p>
+    </div>
+    <div class="info-card">
+      <h3>Garanti & İade</h3>
+      <p>Tüm elektronik aksesuarlarda 2 yıl üretici garantisi ve koşulsuz 14 gün içinde iade güvencesi sunuyoruz.</p>
+    </div>
+    <div class="info-card">
+      <h3>Siber Destek</h3>
+      <p>%98 müşteri memnuniyeti ile 7/24 aktif yapay zeka ve uzman teknik destek ekibimiz hizmetinizde.</p>
+    </div>
+  </div>
+
+  <h2 class="bolum-baslik">SIKÇA SORULAN SORULAR</h2>
+  <div class="sss-container">
+    <div class="sss-item">
+      <button class="sss-soru">Ürünler tüm araç modelleriyle uyumlu mu? <span>+</span></button>
+      <div class="sss-cevap">HUD cihazlarımız OBD2 portuna sahip tüm araçlarla, ambiyans ve aydınlatma kitlerimiz ise 12V çıkışı bulunan tüm motorlu taşıtlarla tam uyumludur.</div>
+    </div>
+    <div class="sss-item">
+      <button class="sss-soru">Montaj hizmeti veriyor musunuz? <span>+</span></button>
+      <div class="sss-cevap">Ürünlerimiz tak-çalıştır mimarisine sahip olup özel alet gerektirmez. İsteyen kullanıcılarımız için anlaşmalı servis noktalarımız mevcuttur.</div>
+    </div>
+    <div class="sss-item">
+      <button class="sss-soru">İade sürecim ne kadar sürer? <span>+</span></button>
+      <div class="sss-cevap">Depomuza ulaşan iade ürünler teknik kontrolden geçer ve 48 saat içinde ücret iadeniz orijinal ödeme yönteminize yansıtılır.</div>
+    </div>
+    <div class="sss-item">
+      <button class="sss-soru">Kablosuz şarj cihazları telefonumu ısıtır mı? <span>+</span></button>
+      <div class="sss-cevap">Ürünlerimizde dahili akıllı ısı denetim çipleri bulunur; şarj esnasında sıcaklık optimum seviyede tutulur ve aşırı ısınma engellenir.</div>
+    </div>
+  </div>
+
+  <h2 class="bolum-baslik">BAĞLANTI MERKEZİ</h2>
+  <div class="iletisim-form-wrapper">
+    <div class="basari-mesaji" id="basari-mesaji">Mesajınız alındı, en kısa sürede dönüş yapacağız.</div>
+    <form id="iletisim-formu" novalidate>
+      <div class="form-grup" id="grup-ad">
+        <label>Ad Soyad</label>
+        <input type="text" id="ad" placeholder="Siber Pilot">
+        <span class="hata-mesaj">Bu alan boş bırakılamaz.</span>
+      </div>
+      <div class="form-grup" id="grup-eposta">
+        <label>E-posta</label>
+        <input type="email" id="eposta" placeholder="pilot@neon.drive">
+        <span class="hata-mesaj">Geçerli bir e-posta adresi girin.</span>
+      </div>
+      <div class="form-grup" id="grup-konu">
+        <label>Konu</label>
+        <input type="text" id="konu" placeholder="Teknik Destek / Uyumluluk">
+        <span class="hata-mesaj">Bu alan boş bırakılamaz.</span>
+      </div>
+      <div class="form-grup" id="grup-mesaj">
+        <label>Mesaj</label>
+        <textarea id="mesaj" rows="4" placeholder="Mesajınızı buraya yazın (en az 10 karakter)..."></textarea>
+        <span class="hata-mesaj">Mesaj en az 10 karakter olmalıdır.</span>
+      </div>
+      <button type="submit" class="gonder-btn">MESAJI GÖNDER</button>
+    </form>
+  </div>
+</div>
+
+<div class="drawer" id="sepet-drawer">
+  <div class="drawer-header">
+    <h3>SEPETİNİZ</h3>
+    <button class="kapat-btn" id="sepet-kapat">✕</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+  <div class="drawer-footer" id="drawer-footer">
+    <div class="toplam-satir">
+      <span>Genel Toplam:</span>
+      <span id="genel-toplam">0,00 ₺</span>
+    </div>
+    <div class="drawer-btnlar">
+      <button class="temizle-btn" id="sepeti-temizle">Temizle</button>
+      <button class="satin-al-btn" onclick="alert('Simulasyon: Sipariş iletildi!')">Sipariş Ver</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 NEON//DRIVE Systems. Tüm hakları saklıdır. | <a href="contact.html">Destek Hattı</a></p>
+</footer>
+
+<script>
+let tumUrunler = [];
+
+function sepetiOku() {
+  try {
+    const data = localStorage.getItem('cyber_sepet');
+    return data ? JSON.parse(data) : [];
+  } catch(e) { return []; }
+}
+
+function sepetiKaydet(dizi) {
+  localStorage.setItem('cyber_sepet', JSON.stringify(dizi));
+  sayaciGuncelle();
+  window.dispatchEvent(new Event('storage'));
+}
+
+function sayaciGuncelle() {
+  const sepet = sepetiOku();
+  const toplamAdet = sepet.reduce((toplam, item) => toplam + item.adet, 0);
+  document.getElementById('sepet-sayac').textContent = toplamAdet;
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+
+function drawerGuncelle() {
+  const body = document.getElementById('drawer-body');
+  const sepet = sepetiOku();
+  if(sepet.length === 0) {
+    body.innerHTML = '<p style="color:var(--text-muted); text-align:center; margin-top:2rem;">Sepetiniz boş.</p>';
+    document.getElementById('genel-toplam').textContent = '0,00 ₺';
+    return;
+  }
+  
+  let html = '';
+  let genelToplam = 0;
+  sepet.forEach(item => {
+    const urun = tumUrunler.find(u => u.id === item.id);
+    if(urun) {
+      const satirToplam = urun.fiyat * item.adet;
+      genelToplam += satirToplam;
+      html += `
+        <div class="sepet-item">
+          <div class="sepet-item-info">
+            <h4>${escapeHtml(urun.ad)}</h4>
+            <p>${item.adet} adet x ${urun.fiyat.toLocaleString('tr-TR')} ₺</p>
+          </div>
+          <button onclick="sepettenCikar(${urun.id})" style="background:none;border:none;color:#ff5555;cursor:pointer;">Sil</button>
+        </div>
+      `;
+    }
+  });
+  body.innerHTML = html;
+  document.getElementById('genel-toplam').textContent = genelToplam.toLocaleString('tr-TR') + ' ₺';
+}
+
+function sepettenCikar(id) {
+  let sepet = sepetiOku();
+  sepet = sepet.filter(i => i.id !== id);
+  sepetiKaydet(sepet);
+  drawerGuncelle();
+}
+
+document.getElementById('sepet-ac').addEventListener('click', (e) => {
+  e.preventDefault();
+  drawerGuncelle();
+  document.getElementById('sepet-drawer').classList.add('aktif');
+});
+
+document.getElementById('sepet-kapat').addEventListener('click', () => {
+  document.getElementById('sepet-drawer').classList.remove('aktif');
+});
+
+document.getElementById('sepeti-temizle').addEventListener('click', () => {
+  sepetiKaydet([]);
+  drawerGuncelle();
+});
+
+window.addEventListener('storage', () => {
+  sayaciGuncelle();
+});
+
+fetch('products.json')
+  .then(res => res.json())
+  .then(data => {
+    tumUrunler = data;
+    sayaciGuncelle();
+  })
+  .catch(err => {});
+
+// SSS Akordeon
+document.querySelectorAll('.sss-soru').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const aktifMi = item.classList.contains('aktif');
+    document.querySelectorAll('.sss-item').forEach(i => i.classList.remove('aktif'));
+    if(!aktifMi) {
+      item.classList.add('aktif');
+    }
+  });
+});
+
+// İletişim Formu Validasyonu
+const form = document.getElementById('iletisim-formu');
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+['ad', 'eposta', 'konu', 'mesaj'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    document.getElementById(`grup-${id}`).classList.remove('hatali');
+  });
+});
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  let hatali = false;
+  
+  const ad = document.getElementById('ad').value.trim();
+  const eposta = document.getElementById('eposta').value.trim();
+  const konu = document.getElementById('konu').value.trim();
+  const mesaj = document.getElementById('mesaj').value.trim();
+  
+  if(!ad) {
+    document.getElementById('grup-ad').classList.add('hatali');
+    hatali = true;
+  }
+  if(!eposta || !emailRegex.test(eposta)) {
+    document.getElementById('grup-eposta').classList.add('hatali');
+    hatali = true;
+  }
+  if(!konu) {
+    document.getElementById('grup-konu').classList.add('hatali');
+    hatali = true;
+  }
+  if(!mesaj || mesaj.length < 10) {
+    document.getElementById('grup-mesaj').classList.add('hatali');
+    hatali = true;
+  }
+  
+  if(!hatali) {
+    form.reset();
+    const basari = document.getElementById('basari-mesaji');
+    basari.style.display = 'block';
+    setTimeout(() => { basari.style.display = 'none'; }, 4000);
+  }
+});
+</script>
+</body>
+</html>

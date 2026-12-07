@@ -1,0 +1,22 @@
+# Orion Uzay ve Uydu Teknolojileri A.Ş. — Personel, Laboratuvar ve Bilgi Güvenliği Yönetmeliği
+Madde 1: Normal çalışma saatleri hafta içi her gün 08:30 ile 17:30 arasındadır ve bu sürenin içinde 1 saatlik öğle arası bulunur.
+Madde 2: Fırlatma dönemi, fırlatma tarihinden 14 gün önce başlar ve fırlatmadan 3 gün sonra sona erer; bu dönemde ilgili ekipler haftada 6 gün ve günde en fazla 12 saat vardiyalı çalışır.
+Madde 3: Fırlatma dönemindeki fazla mesailer normal saatlik ücretin yüzde 150'si oranında ödenir ve iki vardiya arasında en az 11 saat dinlenme süresi bırakılması zorunludur.
+Madde 4: Temiz oda ISO 7 sınıfındadır; odaya girişte tulum, bone, maske ve galoş giyilmesi zorunludur ve personel girişte 30 saniyelik hava duşundan geçer.
+Madde 5: Temiz odaya yiyecek, içecek, normal kalem ve kâğıt sokulamaz; yalnızca kalite birimi tarafından onaylanmış antistatik malzeme kullanılabilir.
+Madde 6: Yıllık izin süresi 1 ile 5 yıl arası kıdemde 20 iş günü, 5 yıldan fazla kıdemde 26 iş günüdür; izin talebi en az 5 iş gün önceden yöneticiye iletilir.
+Madde 7: Fırlatma döneminde yıllık izin kullanılamaz; bölüm müdürünün yazılı onayı bulunan istisnai durumlar bu kuralın dışındadır.
+Madde 8: Sağlık raporu, raporun düzenlendiği günden itibaren en geç 2 iş günü içinde İnsan Kaynakları birimine iletilir; 3 günden uzun raporlardan sonra temiz odaya dönmek için işyeri hekiminden uygunluk onayı alınır.
+Madde 9: Yazılım ve veri analizi ekipleri haftada en fazla 2 gün uzaktan çalışabilir; laboratuvar, temiz oda ve fırlatma operasyon ekipleri uzaktan çalışamaz.
+Madde 10: Uzaktan çalışırken kurumun VPN bağlantısı kullanılması zorunludur ve kurum verileri kamuya açık ağlarda işlenemez.
+Madde 11: Şifreler en az 14 karakter uzunluğunda olmalı, 90 günde bir değiştirilmeli ve son 5 şifre yeniden kullanılmamalıdır; tüm kurum hesaplarında çok faktörlü doğrulama zorunludur.
+Madde 12: Kişisel USB bellek ve harici disk kurum bilgisayarlarına takılamaz; kurum dizüstü bilgisayarlarında disk şifrelemesi açık tutulur.
+Madde 13: Kaybolan veya çalınan kurum cihazı, fark edildiği andan itibaren en geç 1 saat içinde Bilgi Güvenliği Ofisine bildirilir.
+Madde 14: Veri sızıntısı şüphesi, fark edildiği andan itibaren en geç 24 saat içinde Bilgi Güvenliği Ofisine bildirilir; kişisel veri ihlalleri ise ihlalin öğrenilmesinden itibaren 72 saat içinde Kişisel Verileri Koruma Kurumu'na bildirilir.
+Madde 15: Belgeler Genel, Dahili, Gizli ve Çok Gizli olmak üzere dört gizlilik sınıfına ayrılır; Çok Gizli belgeler yalnızca güvenli oda içinde incelenebilir ve dışarı çıkarılamaz.
+Madde 16: Ziyaretçiler girişte kimlik bırakır, ziyaretçi rozeti takar ve tesiste daima bir refakatçi personel ile dolaşır; laboratuvar alanlarında fotoğraf ve video çekmek yasaktır.
+Madde 17: Kontrollü bölgelere kişisel cep telefonu ve kamera sokulamaz; bu cihazlar girişteki kilitli dolaplara bırakılır.
+Madde 18: Yeni başlayan her personel ilk 30 gün içinde bilgi güvenliği eğitimini tamamlar ve bu eğitimi her yıl yeniler.
+Madde 19: Kritik mühendislik verileri her gün yedeklenir ve yedekler farklı bir coğrafi lokasyondaki veri merkezinde saklanır.
+Madde 20: Gizli ve Çok Gizli sınıftaki verilerin harici yapay zekâ servislerine veya sohbet botlarına girilmesi kesinlikle yasaktır.
+Madde 21: Doğum izni 16 hafta, babalık izni 10 iş günüdür.

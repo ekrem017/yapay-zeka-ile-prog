@@ -1,0 +1,8 @@
+[2026-12-07 14:14:37]
+SORU : şirket kantininde bugün hangi yemek çıkıyor
+CEVAP: Bu bilgi kurum belgesinde bulunmamaktadır.
+------------------------------------------------------------
+[2026-12-07 14:30:22]
+SORU : Fırlatma dönemindeki fazla mesai ücreti normal saatlik ücretin yüzde kaçı oranında ödenir?
+CEVAP: Yüzde 150'si oranında ödenir.
+------------------------------------------------------------
